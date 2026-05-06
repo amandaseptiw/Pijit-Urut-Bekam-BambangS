@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Layanan Pijat Urut Tradisional dan Bekam Sunnah Profesional oleh Bambang S di Cibinong.">
+    <title>Pijat Urut & Bekam Bambang S | Profesional & Terpercaya</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- AOS Animation CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    
+    <style>
+        :root {
+            --primary-color: #1b5e20;     /* Hijau Tua */
+            --accent-color: #f59e0b;      /* Kuning Bintang */
+            --wa-color: #25D366;          /* Hijau WA */
+            --text-dark: #212529;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .text-primary-custom { color: var(--primary-color) !important; }
+        
+        /* Navbar */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+        .navbar-brand { font-weight: 700; color: var(--primary-color) !important; }
+        .nav-link { font-weight: 500; }
+        .nav-link:hover { color: var(--primary-color); }
+
+        /* Buttons */
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 10px 28px;
+            font-weight: 600;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover { background-color: transparent; color: var(--primary-color); }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(17, 24, 39, 0.7), rgba(17, 24, 39, 0.7)), 
+                        url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-weight: 700; position: relative; margin-bottom: 3rem; padding-bottom: 1rem; text-align: center;
+        }
+        .section-title::after {
+            content: ''; width: 70px; height: 4px; background: var(--primary-color);
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); border-radius: 2px;
+        }
+
+        /* Service Cards */
+        .service-card {
+            border: none; border-radius: 12px; background: #ffffff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05); transition: 0.3s ease; height: 100%;
+        }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .service-icon {
+            width: 70px; height: 70px; background-color: rgba(27, 94, 32, 0.1);
+            color: var(--primary-color); border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem;
+            transition: 0.3s ease;
+        }
+        .service-card:hover .service-icon { background-color: var(--primary-color); color: #ffffff; }
+
+        /* Swiper Testimonial Styling */
+        .swiper-container-wrapper { position: relative; padding: 0 40px; }
+        .swiper { padding-bottom: 3rem; padding-top: 1rem; }
+        .testimonial-card {
+            background: #ffffff; border: 1px solid #e9ecef; border-left: 5px solid var(--primary-color);
+            border-radius: 10px; padding: 2rem; height: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: flex; flex-direction: column;
+        }
+        .testimonial-text { flex-grow: 1; }
+        
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--primary-color) !important; background: white; width: 45px !important; height: 45px !important;
+            border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .swiper-button-next:after, .swiper-button-prev:after { font-size: 1.2rem !important; font-weight: bold; }
+        .swiper-pagination-bullet-active { background-color: var(--primary-color) !important; }
+
+        /* Poster Section Background */
+        .bg-poster {
+            background-color: #f0f7f2;
+            border-top: 1px solid #e0ebe3;
+            border-bottom: 1px solid #e0ebe3;
+        }
+
+        /* Floating WA */
+        .floating-wa {
+            position: fixed; bottom: 30px; right: 30px; background-color: var(--wa-color);
+            color: #ffffff; width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 1050; transition: 0.3s ease;
+        }
+        .floating-wa:hover { background-color: #128C7E; color: #ffffff; transform: scale(1.08); }
+
+        @media (max-width: 768px) {
+            .swiper-container-wrapper { padding: 0 10px; }
+            .swiper-button-next, .swiper-button-prev { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol WA Melayang -->
+    <a href="https://wa.me/6281311166367?text=Halo%20Bapak%20Bambang,%20saya%20ingin%20melakukan%20booking." class="floating-wa" target="_blank" data-aos="zoom-in" data-aos-delay="600">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="bi bi-heart-pulse-fill me-2 fs-3"></i> BEKAM BAMBANG S
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center text-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#profil">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#layanan">Layanan</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#jadwal">Jadwal Sunnah</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#testimoni">Testimoni</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a href="https://wa.me/6281311166367" class="btn btn-custom w-100" target="_blank">Reservasi</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9 text-center" data-aos="fade-up" data-aos-duration="1000">
+                    <span class="badge bg-success mb-3 px-3 py-2 rounded-pill fs-6 fw-normal">Profesional & Steril</span>
+                    <h1 class="fw-bold mb-4 lh-sm text-white">Kembalikan Kebugaran Tubuh Secara Alami</h1>
+                    <p class="lead mb-5 px-md-5 fw-light text-light">Pijat urut tradisional dan terapi bekam sunnah terbaik di Cibinong. Solusi tepat atasi pegal linu dan lancarkan sirkulasi darah.</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <a href="#lokasi" class="btn btn-light btn-lg rounded-pill px-5 fw-semibold">Lihat Lokasi</a>
+                        <a href="https://wa.me/6281311166367" class="btn btn-custom btn-lg px-4" target="_blank">
+                            <i class="bi bi-whatsapp me-2"></i> Hubungi Kami
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil Section -->
+    <section id="profil" class="py-5 my-md-4">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <img src="img/foto.jpg" alt="Terapi Bekam" class="img-fluid rounded-4 shadow-lg w-100 object-fit-cover" style="height: 400px;">
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <h6 class="text-primary-custom fw-bold mb-2">TENTANG TERAPIS</h6>
+                    <h2 class="fw-bold mb-4">Dedikasi untuk Kesehatan Anda</h2>
+                    <p class="text-muted" style="text-align: justify;">
+                        Berbekal pengalaman dan pemahaman tentang titik saraf, <strong>Bapak Bambang S</strong> mendedikasikan diri sebagai praktisi terapi di kawasan Cirimekar, Cibinong. Kami menerapkan standar operasional ketat: kenyamanan, ketepatan diagnosis, dan <strong>higienitas absolut (jarum steril sekali pakai)</strong>.
+                    </p>
+                    <div class="row g-3 mt-3">
+                        <div class="col-sm-6 d-flex align-items-center"><i class="bi bi-shield-check text-primary-custom fs-3 me-3"></i><span class="fw-semibold">100% Jarum Steril</span></div>
+                        <div class="col-sm-6 d-flex align-items-center"><i class="bi bi-person-check text-primary-custom fs-3 me-3"></i><span class="fw-semibold">Terapis Ahli</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Section -->
+    <section id="layanan" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Layanan Utama Kami</h2>
+            <div class="row g-4 mt-2">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card service-card p-4">
+                        <div class="card-body text-center p-0">
+                            <div class="service-icon"><i class="bi bi-droplet-fill"></i></div>
+                            <h4 class="fw-bold mb-3">Bekam Sunnah</h4>
+                            <p class="text-muted mb-0">Detoksifikasi darah kotor. Efektif meredakan kolesterol, asam urat, hipertensi, dan migrain.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card service-card p-4">
+                        <div class="card-body text-center p-0">
+                            <div class="service-icon"><i class="bi bi-person-arms-up"></i></div>
+                            <h4 class="fw-bold mb-3">Pijat Urut</h4>
+                            <p class="text-muted mb-0">Relaksasi untuk meredakan otot tegang, keseleo, dan kelelahan ekstrem.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card service-card p-4">
+                        <div class="card-body text-center p-0">
+                            <div class="service-icon"><i class="bi bi-activity"></i></div>
+                            <h4 class="fw-bold mb-3">Refleksi</h4>
+                            <p class="text-muted mb-0">Stimulasi presisi pada titik meridian telapak kaki untuk kinerja organ internal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Poster / Jadwal Sunnah Section -->
+    <section id="jadwal" class="py-5 bg-poster">
+        <div class="container py-md-3">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 order-lg-2" data-aos="zoom-in" data-aos-duration="1000">
+                    <!-- Path ini mengarah ke folder img/mei2026.jpeg sesuai struktur VS Code Anda -->
+                    <img src="img/mei2026.jpeg" alt="Poster Jadwal Sunnah Bekam" class="img-fluid rounded-4 shadow-lg w-100">
+                </div>
+                <div class="col-lg-6 order-lg-1" data-aos="fade-right" data-aos-duration="1000">
+                    <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-bold fs-6"><i class="bi bi-megaphone-fill me-2"></i>INFO TERBARU</span>
+                    <h2 class="fw-bold mb-4 display-6">Jadwal Sunnah Bekam Bulan Ini</h2>
+                    <p class="text-muted mb-4 fs-5" style="text-align: justify; line-height: 1.8;">
+                        Berbekam pada <strong>tanggal-tanggal sunnah (17, 19, dan 21 bulan Hijriyah)</strong> memiliki keutamaan khusus dan sangat dianjurkan. Pada waktu ini, proses detoksifikasi pengeluaran darah kotor dari dalam tubuh dipercaya bekerja paling optimal.
+                    </p>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-3 d-flex"><i class="bi bi-check-circle-fill text-success me-3 fs-5"></i> <span class="text-muted">Melancarkan sirkulasi darah dengan maksimal</span></li>
+                        <li class="mb-3 d-flex"><i class="bi bi-check-circle-fill text-success me-3 fs-5"></i> <span class="text-muted">Menjaga kesehatan tubuh dengan cara Rasulullah SAW</span></li>
+                        <li class="mb-3 d-flex"><i class="bi bi-check-circle-fill text-success me-3 fs-5"></i> <span class="text-muted">Kuota terbatas, utamakan reservasi lebih awal</span></li>
+                    </ul>
+                    <a href="https://wa.me/6281311166367?text=Halo%20Bapak%20Bambang,%20saya%20ingin%20booking%20jadwal%20bekam%20di%20Tanggal%20Sunnah." class="btn btn-custom btn-lg rounded-pill px-4 mt-2" target="_blank">
+                        <i class="bi bi-calendar-check me-2"></i> Booking Tanggal Sunnah Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section (Dengan 8 Ulasan) -->
+    <section id="testimoni" class="py-5 my-md-4">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Ulasan Pelanggan</h2>
+            
+            <div class="swiper-container-wrapper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        
+                        <!-- Review 1 -->
+                        <div class="swiper-slide h-auto">
+                            <div class="testimonial-card">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center fs-5 fw-bold" style="width: 50px; height: 50px;">A</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1 fw-bold">Andi Saputra</h6>
+                                        <div class="text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                    </div>
+                                </div>
+                                <p class="text-muted fst-italic testimonial-text mb-0">"Pijatannya mantap, pas di titik saraf yang pegal. Setelah dibekam badan terasa jauh lebih enteng. Bapaknya ramah, tempatnya bersih. Sangat direkomendasikan!"</p>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="swiper-slide h-auto">
+                            <div class="testimonial-card">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-success text-white rounded-circle d-flex justify-content-center align-items-center fs-5 fw-bold" style="width: 50px; height: 50px;">B</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1 fw-bold">Budi Kurniawan</h6>
+                                        <div class="text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                    </div>
+                                </div>
+                                <p class="text-muted fst-italic testimonial-text mb-0">"Pelayanannya sangat profesional. Yang paling saya suka alat bekamnya steril dan selalu pakai jarum baru di depan pasien. Alhamdulillah cocok."</p>
+                            </div>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="swiper-slide h-auto">
+                            <div class="testimonial-card">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-danger text-white rounded-circle d-flex justify-content-center align-items-center fs-5 fw-bold" style="width: 50px; height: 50px;">D</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1 fw-bold">Deni Setiawan</h6>
+                                        <div class="text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                    </div>
+                                </div>
+                                <p class="text-muted fst-italic testimonial-text mb-0">"Tarifnya terjangkau tapi kualitasnya luar biasa. Lokasinya gampang dicari di Cirimekar. Buka sampai malam jadi bisa mampir sepulang kerja."</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Review 4 -->
+                        <div class="swiper-slide h-auto">
+                            <div class="testimonial-card">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-info text-white rounded-circle d-flex justify-content-center align-items-center fs-5 fw-bold" style="width: 50px; height: 50px;">I</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1 fw-bold">Iqbal Maulana</h6>
+                                        <div class="text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                    </div>
+                                </div>
+                                <p class="text-muted fst-italic testimonial-text mb-0">"Sudah langganan bertahun-tahun. Konsisten pelayanannya. Selalu fresh badannya setelah diterapi di sini. Terima kasih Pak Bambang."</p>
+                            </div>
+                        </div>
+
+                        <!-- Review 5 -->
+                        <div class="swiper-slide h-auto">
+                            <div class="testimonial-card">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center fs-5 fw-bold" style="width: 50px; height: 50px;">R</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1 fw-bold">Rizky Pratama</h6>
+                                        <div class="text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                    </div>
+                                </div>
+                                <p class="text-muted fst-italic testimonial-text mb-0">"Badan pegal linu langsung hilang setelah diurut dan dibekam. Tekanan urutnya pas banget, gak bikin sakit tapi otot langsung rileks."</p>
+                            </div>
+                        </div>
+
+                        <!-- Review 6 -->
+                        <div class="swiper-slide h-auto">
+                            <div class="testimonial-card">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-warning text-dark rounded-circle d-flex justify-content-center align-items-center fs-5 fw-bold" style="width: 50px; height: 50px;">S</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1 fw-bold">Siti Aminah</h6>
+                                        <div class="text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                    </div>
+                                </div>
+                                <p class="text-muted fst-italic testimonial-text mb-0">"Pertama kali bekam agak takut, tapi ternyata gak sakit sama sekali. Malah ketagihan karena bangun tidur badan enteng banget."</p>
+                            </div>
+                        </div>
+
+                        <!-- Review 7 -->
+                        <div class="swiper-slide h-auto">
+                            <div class="testimonial-card">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-dark text-white rounded-circle d-flex justify-content-center align-items-center fs-5 fw-bold" style="width: 50px; height: 50px;">F</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1 fw-bold">Fajar Hidayat</h6>
+                                        <div class="text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                    </div>
+                                </div>
+                                <p class="text-muted fst-italic testimonial-text mb-0">"Tempatnya nyaman, parkiran motor/mobil aman. Bapaknya sabar banget dengerin keluhan sakit kita sebelum mulai terapi."</p>
+                            </div>
+                        </div>
+
+                        <!-- Review 8 -->
+                        <div class="swiper-slide h-auto">
+                            <div class="testimonial-card">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center fs-5 fw-bold" style="width: 50px; height: 50px;">W</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1 fw-bold">Wahyu Nugroho</h6>
+                                        <div class="text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                    </div>
+                                </div>
+                                <p class="text-muted fst-italic testimonial-text mb-0">"Selalu rutin bekam di sini tiap tanggal sunnah. Pelayanan konsisten dan sangat menjaga kebersihan. Maju terus usahanya Pak."</p>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <div class="swiper-pagination position-static mt-4"></div>
+                </div>
+
+                <!-- Tombol Navigasi Kiri Kanan -->
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="https://maps.app.goo.gl/RhgqJXc9dzQiCz8f7" target="_blank" class="btn btn-outline-dark rounded-pill px-4 fw-semibold">
+                    <i class="bi bi-google me-2 text-danger"></i> Lihat Semua Ulasan Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi & Kontak Section -->
+    <section id="lokasi" class="py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <h2 class="fw-bold mb-4 text-warning">Kunjungi Tempat Praktik Kami</h2>
+                    
+                    <div class="d-flex mb-4">
+                        <i class="bi bi-geo-alt-fill text-danger fs-3 me-3"></i>
+                        <div>
+                            <h5 class="fw-bold mb-1">Alamat</h5>
+                            <p class="text-light mb-0">GVC2+Q88, Cirimekar, Kec. Cibinong,<br>Bogor, Jawa Barat 16917</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <i class="bi bi-clock-fill text-warning fs-3 me-3"></i>
+                        <div>
+                            <h5 class="fw-bold mb-1">Jam Operasional</h5>
+                            <p class="text-light mb-0">Setiap Hari: 06.00 - 22.00 WIB</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/6281311166367" class="btn btn-success btn-lg rounded-pill px-4 mt-3 w-100" target="_blank">
+                        <i class="bi bi-whatsapp me-2"></i> Chat WhatsApp (0813-1116-6367)
+                    </a>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="ratio ratio-4x3 rounded overflow-hidden shadow-lg border border-secondary">
+                        <iframe src="https://maps.google.com/maps?q=Pijat%20urut%20bekam%20Bambang%20S%20Cibinong&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-center py-4">
+        <div class="container">
+            <p class="text-secondary small mb-0">&copy; 2026 Pijat Urut & Bekam Bambang S. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <script>
+        AOS.init({ once: true, offset: 50, duration: 800 });
+
+        const swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1, 
+            spaceBetween: 24,
+            loop: true,       
+            grabCursor: true, 
+            autoplay: { delay: 4000, disableOnInteraction: false }, 
+            pagination: { el: ".swiper-pagination", clickable: true, dynamicBullets: true },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            breakpoints: {
+                768: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+            },
+        });
+    </script>
+</body>
+</html>
